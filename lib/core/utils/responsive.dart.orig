@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+
+class Responsive {
+  static const double baseWidth = 400.0;
+  static const double baseHeight = 800.0;
+
+  static double width(BuildContext context, double px) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    return screenWidth * px / baseWidth;
+  }
+
+  static double height(BuildContext context, double px) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    return screenHeight * px / baseHeight;
+  }
+
+  static double fontSize(BuildContext context, double px) {
+    return width(context, px);
+  }
+
+  static EdgeInsets symmetric(
+    BuildContext context, {
+    double horizontal = 0,
+    double vertical = 0,
+  }) {
+    return EdgeInsets.symmetric(
+      horizontal: width(context, horizontal),
+      vertical: height(context, vertical),
+    );
+  }
+
+  static EdgeInsets all(BuildContext context, double px) {
+    return EdgeInsets.all(width(context, px));
+  }
+
+  static EdgeInsets only(
+    BuildContext context, {
+    double left = 0,
+    double top = 0,
+    double right = 0,
+    double bottom = 0,
+  }) {
+    return EdgeInsets.only(
+      left: width(context, left),
+      top: height(context, top),
+      right: width(context, right),
+      bottom: height(context, bottom),
+    );
+  }
+}
